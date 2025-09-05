@@ -1,0 +1,79 @@
+<p-toast></p-toast>
+<p-confirmdialog />
+
+@if (roles()) {
+
+<div class="card">
+  <p-toolbar>
+    <ng-template #start>
+      <p>Role</p>
+    </ng-template>
+    <ng-template #center>
+      <p-iconfield iconPosition="left">
+        <p-inputicon class="pi pi-search" />
+        <input type="text" pInputText placeholder="Search" />
+      </p-iconfield>
+    </ng-template>
+    <ng-template #end>
+      <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" (onClick)="newRole()" />
+    </ng-template>
+  </p-toolbar>
+
+  <p-table [value]="roles()" #dt>
+    <ng-template #header>
+      <tr>
+        <th>Role Name</th>
+        <th>Count User</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-role>
+      <tr>
+        <td>{{ role.roleName }}</td>
+        <td>{{ role.userCount }}</td>
+        <td>
+          <p-button
+            icon="pi pi-pencil"
+            [rounded]="true"
+            [text]="true"
+            severity="warn"
+            (onClick)="editRole(role)"
+          ></p-button>
+          <p-button
+            icon="pi pi-trash"
+            [rounded]="true"
+            [text]="true"
+            severity="warn"
+            (onClick)="deleteRole(role)"
+          ></p-button>
+          <p-button icon="pi pi-bars" [rounded]="true" [text]="true" severity="warn"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <p-dialog header="{{ headerDialog() }}" [modal]="true" [(visible)]="visible">
+    <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
+      <div class="mb-5">
+        <p-iftalabel>
+          <input
+            pInputText
+            id="roleName"
+            formControlName="roleName"
+            autocomplete="off"
+            name="roleName"
+            class="w-full"
+          />
+          <label for="roleName">Role Name</label>
+        </p-iftalabel>
+      </div>
+      <div class="mb-5">
+        <button pButton class="w-full" type="submit" [disabled]="!roleForm.valid">
+          <i class="pi pi-check" pButtonIcon></i>
+          <span pButtonLabel>{{ headerDialog() }}</span>
+        </button>
+      </div>
+    </form>
+  </p-dialog>
+</div>
+}

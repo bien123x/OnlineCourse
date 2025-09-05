@@ -1,0 +1,51 @@
+<h2 class="font-bold text-3xl">Register</h2>
+<hr class="m-5" />
+<div class="flex">
+  <p class="text-gray-500">Already registered?</p>
+  <a routerLink="/account/login" class="text-blue-500">Login</a>
+</div>
+<form class="min-w-2xl" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div class="row mb-5">
+    <p-iftalabel>
+      <input
+        pInputText
+        id="username"
+        class="w-full px-3 pt-7 pb-2 border border-gray-400 rounded-md"
+        name="username"
+        formControlName="userName"
+      />
+      <label for="username">Username</label>
+    </p-iftalabel>
+  </div>
+  <div class="row mb-5">
+    <p-iftalabel>
+      <input
+        pInputText
+        id="email"
+        class="w-full px-3 pt-7 pb-2 border border-gray-400 rounded-md"
+        name="email"
+        formControlName="email"
+        [email]="true"
+      />
+      <label for="email">Email</label>
+    </p-iftalabel>
+  </div>
+  <div class="row mb-5">
+    <p-iftalabel>
+      <p-password
+        formControlName="password"
+        inputId="password"
+        class="w-full"
+        inputStyleClass="w-full pt-3 py-2"
+        name="password"
+      />
+      <label for="password">Password</label>
+    </p-iftalabel>
+  </div>
+  <div class="row">
+    <button pButton class="w-full" type="submit" [disabled]="!registerForm.valid">
+      <i class="pi pi-check" pButtonIcon></i>
+      <span pButtonLabel>Register</span>
+    </button>
+  </div>
+</form>

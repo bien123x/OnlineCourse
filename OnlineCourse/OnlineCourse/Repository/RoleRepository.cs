@@ -45,7 +45,7 @@ namespace OnlineCourse.Repository
         public async Task<ICollection<RoleDto>> GetAllRoles()
         {
             return await _context.Roles
-            .Select(r => new RoleDto { RoleId = r.RoleId, RoleName = r.RoleName })
+            .Select(r => new RoleDto { RoleId = r.RoleId, RoleName = r.RoleName, UserCount = _context.UserRoles.Count(u => u.RoleId == r.RoleId) })
             .ToListAsync();
         }
 

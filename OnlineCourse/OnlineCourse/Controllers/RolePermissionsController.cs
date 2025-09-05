@@ -8,9 +8,18 @@ namespace OnlineCourse.Controllers
     public class RolePermissionsController : Controller
     {
         private readonly IRolePermissionsRepository _rolePermissionsRepository;
-        public RolePermissionsController(IRolePermissionsRepository rolePermissionsRepository)
+        private readonly IGetAllRolePermissions _getAllRolePermissions;
+        public RolePermissionsController(IRolePermissionsRepository rolePermissionsRepository, IGetAllRolePermissions getAllRolePermissions)
         {
             _rolePermissionsRepository = rolePermissionsRepository;
+            _getAllRolePermissions = getAllRolePermissions;
+        }
+
+        [HttpGet("getAllRolePermissions")]
+        public async Task<ActionResult> GetAllRolePermissions()
+        {
+            var rolePermissions = await _getAllRolePermissions.GetAllRolePermissions();
+            return Ok(rolePermissions);
         }
 
         [HttpGet]

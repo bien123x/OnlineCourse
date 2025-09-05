@@ -14,7 +14,7 @@ namespace OnlineCourse.Models
         public string Email { get; set; } = null!;
 
         [Required]
-        public string Password { get; set; } = null!;
+        public string Password { get; set; } = "123";
 
         [MaxLength(200)]
         public string? FullName { get; set; }

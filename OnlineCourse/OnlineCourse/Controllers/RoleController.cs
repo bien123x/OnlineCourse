@@ -31,14 +31,14 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Role?>> AddRole(string roleName)
+        public async Task<ActionResult<Role?>> AddRole([FromBody]string roleName)
         {
             var newRole = await _roleRepository.AddRole(roleName);
             return CreatedAtAction(nameof(GetRole), new { id = newRole.RoleId }, newRole);
         }
 
         [HttpPut("{id}")]
-        public async Task<ActionResult<Role?>> UpdateRole(int id, string roleName)
+        public async Task<ActionResult<Role?>> UpdateRole(int id, [FromBody] string roleName)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);

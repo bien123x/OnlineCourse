@@ -1,0 +1,132 @@
+<p-toast></p-toast>
+<p-confirmdialog />
+
+@if (users()) {
+
+<div class="card">
+  <p-toolbar>
+    <ng-template #start>
+      <p>User</p>
+    </ng-template>
+    <ng-template #center>
+      <p-iconfield iconPosition="left">
+        <p-inputicon class="pi pi-search" />
+        <input type="text" pInputText placeholder="Search" />
+      </p-iconfield>
+    </ng-template>
+    <ng-template #end>
+      <p-button icon="pi pi-plus" class="mr-2" text severity="secondary" (onClick)="newUser()" />
+    </ng-template>
+  </p-toolbar>
+
+  <p-table [value]="users()" [paginator]="true" [rows]="5" #dt>
+    <ng-template #header>
+      <tr>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Full Name</th>
+        <th>Date Of Birth</th>
+        <th>Create At</th>
+        <th>Is Active</th>
+        <th>Actions</th>
+      </tr>
+    </ng-template>
+    <ng-template #body let-user>
+      <tr>
+        <td>{{ user.userName }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.fullName }}</td>
+        <td>{{ user.dateOfBirth | date : 'dd-MM-yyyy' }}</td>
+        <td>{{ user.createdAt }}</td>
+        <td>{{ user.isActive }}</td>
+        <td>
+          <p-button
+            icon="pi pi-pencil"
+            [rounded]="true"
+            [text]="true"
+            severity="warn"
+            (onClick)="editUser(user)"
+          ></p-button>
+          <p-button
+            icon="pi pi-trash"
+            [rounded]="true"
+            [text]="true"
+            severity="warn"
+            (onClick)="deleteUser(user)"
+          ></p-button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<p-dialog
+  header="{{ headerDialog() }}"
+  [modal]="true"
+  [(visible)]="visible"
+  [style]="{ width: '50rem' }"
+>
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div class="mb-5">
+      <p-iftalabel>
+        <input
+          pInputText
+          id="username"
+          formControlName="userName"
+          autocomplete="off"
+          name="userName"
+          class="w-full"
+        />
+        <label for="username">Username</label>
+      </p-iftalabel>
+    </div>
+    <div class="mb-5">
+      <p-iftalabel>
+        <input
+          pInputText
+          id="email"
+          formControlName="email"
+          autocomplete="off"
+          name="email"
+          class="w-full"
+        />
+        <label for="email">Email</label>
+      </p-iftalabel>
+    </div>
+    <div class="mb-5">
+      <p-iftalabel>
+        <input
+          pInputText
+          id="fullName"
+          formControlName="fullName"
+          autocomplete="off"
+          name="fullName"
+          class="w-full"
+        />
+        <label for="fullName">Full Name</label>
+      </p-iftalabel>
+    </div>
+    <div class="mb-5">
+      <p-iftalabel>
+        <p-datepicker
+          inputStyleClass="w-full"
+          name="dateOfBirth"
+          formControlName="dateOfBirth"
+          dateFormat="dd.mm.yy"
+          class="w-full"
+          appendTo="body"
+          [maxDate]="maxDate"
+        />
+        <label for="dateOfBirth">Date Of Birth</label>
+      </p-iftalabel>
+    </div>
+    <div class="mb-5">
+      <button pButton class="w-full" type="submit" [disabled]="!userForm.valid">
+        <i class="pi pi-check" pButtonIcon></i>
+        <span pButtonLabel>{{ headerDialog() }}</span>
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+}

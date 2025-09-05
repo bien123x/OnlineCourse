@@ -74,40 +74,91 @@ namespace OnlineCourse.Data
 
             modelBuilder.Entity<Permission>()
                 .HasData(
-                    new Permission
-                    {
-                        PermissionId = 1,
-                        PermissionName = "ViewUsers",
-                        Description = "Allows viewing user list"
-                    },
-                    new Permission
-                    {
-                        PermissionId = 2,
-                        PermissionName = "EditUsers",
-                        Description = "Allows editing user information"
-                    }
+                    // Users
+                    new Permission { PermissionId = 1, PermissionName = "UsersView", Description = "Allows viewing user list" },
+                    new Permission { PermissionId = 2, PermissionName = "UsersCreate", Description = "Allows creating new users" },
+                    new Permission { PermissionId = 3, PermissionName = "UsersEdit", Description = "Allows editing user information" },
+                    new Permission { PermissionId = 4, PermissionName = "UsersDelete", Description = "Allows deleting users" },
+
+                    // Roles
+                    new Permission { PermissionId = 5, PermissionName = "RolesView", Description = "Allows viewing role list" },
+                    new Permission { PermissionId = 6, PermissionName = "RolesCreate", Description = "Allows creating roles" },
+                    new Permission { PermissionId = 7, PermissionName = "RolesEdit", Description = "Allows editing roles" },
+                    new Permission { PermissionId = 8, PermissionName = "RolesDelete", Description = "Allows deleting roles" },
+
+                    // Courses
+                    new Permission { PermissionId = 9, PermissionName = "CoursesView", Description = "Allows viewing courses" },
+                    new Permission { PermissionId = 10, PermissionName = "CoursesCreate", Description = "Allows creating courses" },
+                    new Permission { PermissionId = 11, PermissionName = "CoursesEdit", Description = "Allows editing courses" },
+                    new Permission { PermissionId = 12, PermissionName = "CoursesDelete", Description = "Allows deleting courses" },
+
+                    // Lessons
+                    new Permission { PermissionId = 13, PermissionName = "LessonsView", Description = "Allows viewing lessons" },
+                    new Permission { PermissionId = 14, PermissionName = "LessonsCreate", Description = "Allows creating lessons" },
+                    new Permission { PermissionId = 15, PermissionName = "LessonsEdit", Description = "Allows editing lessons" },
+                    new Permission { PermissionId = 16, PermissionName = "LessonsDelete", Description = "Allows deleting lessons" },
+
+                    // Enrollments
+                    new Permission { PermissionId = 17, PermissionName = "EnrollmentsView", Description = "Allows viewing enrollments" },
+                    new Permission { PermissionId = 18, PermissionName = "EnrollmentsManage", Description = "Allows managing enrollments" },
+
+                    // Payments
+                    new Permission { PermissionId = 19, PermissionName = "PaymentsView", Description = "Allows viewing payments" },
+                    new Permission { PermissionId = 20, PermissionName = "PaymentsManage", Description = "Allows managing payments" },
+
+                    // Logs
+                    new Permission { PermissionId = 21, PermissionName = "LogsView", Description = "Allows viewing logs" },
+
+                    // System Permissions
+                    new Permission { PermissionId = 22, PermissionName = "SystemView", Description = "Allows viewing system permissions" },
+                    new Permission { PermissionId = 23, PermissionName = "SystemManage", Description = "Allows managing system permissions" }
                 );
 
             modelBuilder.Entity<RolePermission>()
                 .HasData(
-                    new RolePermission
-                    {
-                        RolePermissionId = 1,
-                        RoleId = 1, // Admin
-                        PermissionId = 1 // ViewUsers
-                    },
-                    new RolePermission
-                    {
-                        RolePermissionId = 2,
-                        RoleId = 1, // Admin
-                        PermissionId = 2 // EditUsers
-                    },
-                    new RolePermission
-                    {
-                        RolePermissionId = 3,
-                        RoleId = 2, // Teacher
-                        PermissionId = 1 // ViewUsers
-                    }
+                    // ===== Admin: full quyền =====
+                    new RolePermission { RolePermissionId = 1, RoleId = 1, PermissionId = 1 },
+                    new RolePermission { RolePermissionId = 2, RoleId = 1, PermissionId = 2 },
+                    new RolePermission { RolePermissionId = 3, RoleId = 1, PermissionId = 3 },
+                    new RolePermission { RolePermissionId = 4, RoleId = 1, PermissionId = 4 },
+                    new RolePermission { RolePermissionId = 5, RoleId = 1, PermissionId = 5 },
+                    new RolePermission { RolePermissionId = 6, RoleId = 1, PermissionId = 6 },
+                    new RolePermission { RolePermissionId = 7, RoleId = 1, PermissionId = 7 },
+                    new RolePermission { RolePermissionId = 8, RoleId = 1, PermissionId = 8 },
+                    new RolePermission { RolePermissionId = 9, RoleId = 1, PermissionId = 9 },
+                    new RolePermission { RolePermissionId = 10, RoleId = 1, PermissionId = 10 },
+                    new RolePermission { RolePermissionId = 11, RoleId = 1, PermissionId = 11 },
+                    new RolePermission { RolePermissionId = 12, RoleId = 1, PermissionId = 12 },
+                    new RolePermission { RolePermissionId = 13, RoleId = 1, PermissionId = 13 },
+                    new RolePermission { RolePermissionId = 14, RoleId = 1, PermissionId = 14 },
+                    new RolePermission { RolePermissionId = 15, RoleId = 1, PermissionId = 15 },
+                    new RolePermission { RolePermissionId = 16, RoleId = 1, PermissionId = 16 },
+                    new RolePermission { RolePermissionId = 17, RoleId = 1, PermissionId = 17 },
+                    new RolePermission { RolePermissionId = 18, RoleId = 1, PermissionId = 18 },
+                    new RolePermission { RolePermissionId = 19, RoleId = 1, PermissionId = 19 },
+                    new RolePermission { RolePermissionId = 20, RoleId = 1, PermissionId = 20 },
+                    new RolePermission { RolePermissionId = 21, RoleId = 1, PermissionId = 21 },
+                    new RolePermission { RolePermissionId = 22, RoleId = 1, PermissionId = 22 },
+                    new RolePermission { RolePermissionId = 23, RoleId = 1, PermissionId = 23 },
+
+                    // ===== Teacher =====
+                    new RolePermission { RolePermissionId = 100, RoleId = 2, PermissionId = 9 },  // ViewCourses
+                    new RolePermission { RolePermissionId = 101, RoleId = 2, PermissionId = 10 }, // CreateCourses
+                    new RolePermission { RolePermissionId = 102, RoleId = 2, PermissionId = 11 }, // EditCourses
+                    new RolePermission { RolePermissionId = 103, RoleId = 2, PermissionId = 12 }, // DeleteCourses
+
+                    new RolePermission { RolePermissionId = 104, RoleId = 2, PermissionId = 13 }, // ViewLessons
+                    new RolePermission { RolePermissionId = 105, RoleId = 2, PermissionId = 14 }, // CreateLessons
+                    new RolePermission { RolePermissionId = 106, RoleId = 2, PermissionId = 15 }, // EditLessons
+                    new RolePermission { RolePermissionId = 107, RoleId = 2, PermissionId = 16 }, // DeleteLessons
+
+                    new RolePermission { RolePermissionId = 108, RoleId = 2, PermissionId = 17 }, // ViewEnrollments
+                    new RolePermission { RolePermissionId = 109, RoleId = 2, PermissionId = 18 }, // ManageEnrollments
+
+                    // ===== Student =====
+                    new RolePermission { RolePermissionId = 200, RoleId = 3, PermissionId = 9 },  // ViewCourses
+                    new RolePermission { RolePermissionId = 201, RoleId = 3, PermissionId = 13 }, // ViewLessons
+                    new RolePermission { RolePermissionId = 202, RoleId = 3, PermissionId = 17 }  // ViewEnrollments
                 );
             modelBuilder.Entity<UserRole>()
                 .HasData(

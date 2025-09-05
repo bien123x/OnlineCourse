@@ -7,6 +7,7 @@ using OnlineCourse.Data;
 using OnlineCourse.Interface;
 using OnlineCourse.Mapping;
 using OnlineCourse.Repository;
+using OnlineCourseConstants;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -51,6 +52,71 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+builder.Services.AddAuthorization(options =>
+{
+    // User
+    options.AddPolicy(Permissions.ViewUsers, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewUsers));
+    options.AddPolicy(Permissions.CreateUsers, policy =>
+        policy.RequireClaim("Permission", Permissions.CreateUsers));
+    options.AddPolicy(Permissions.EditUsers, policy =>
+        policy.RequireClaim("Permission", Permissions.EditUsers));
+    options.AddPolicy(Permissions.DeleteUsers, policy =>
+        policy.RequireClaim("Permission", Permissions.DeleteUsers));
+
+    // Roles
+    options.AddPolicy(Permissions.ViewRoles, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewRoles));
+    options.AddPolicy(Permissions.CreateRoles, policy =>
+        policy.RequireClaim("Permission", Permissions.CreateRoles));
+    options.AddPolicy(Permissions.EditRoles, policy =>
+        policy.RequireClaim("Permission", Permissions.EditRoles));
+    options.AddPolicy(Permissions.DeleteRoles, policy =>
+        policy.RequireClaim("Permission", Permissions.DeleteRoles));
+
+    // Courses
+    options.AddPolicy(Permissions.ViewCourses, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewCourses));
+    options.AddPolicy(Permissions.CreateCourses, policy =>
+        policy.RequireClaim("Permission", Permissions.CreateCourses));
+    options.AddPolicy(Permissions.EditCourses, policy =>
+        policy.RequireClaim("Permission", Permissions.EditCourses));
+    options.AddPolicy(Permissions.DeleteCourses, policy =>
+        policy.RequireClaim("Permission", Permissions.DeleteCourses));
+
+    // Lessons
+    options.AddPolicy(Permissions.ViewLessons, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewLessons));
+    options.AddPolicy(Permissions.CreateLessons, policy =>
+        policy.RequireClaim("Permission", Permissions.CreateLessons));
+    options.AddPolicy(Permissions.EditLessons, policy =>
+        policy.RequireClaim("Permission", Permissions.EditLessons));
+    options.AddPolicy(Permissions.DeleteLessons, policy =>
+        policy.RequireClaim("Permission", Permissions.DeleteLessons));
+
+    // Enrollments
+    options.AddPolicy(Permissions.ViewEnrollments, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewEnrollments));
+    options.AddPolicy(Permissions.ManageEnrollments, policy =>
+        policy.RequireClaim("Permission", Permissions.ManageEnrollments));
+
+    // Payments
+    options.AddPolicy(Permissions.ViewPayments, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewPayments));
+    options.AddPolicy(Permissions.ManagePayments, policy =>
+        policy.RequireClaim("Permission", Permissions.ManagePayments));
+
+    // Logs
+    options.AddPolicy(Permissions.ViewLogs, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewLogs));
+
+    // System Permissions
+    options.AddPolicy(Permissions.ViewPermissions, policy =>
+        policy.RequireClaim("Permission", Permissions.ViewPermissions));
+    options.AddPolicy(Permissions.ManagePermissions, policy =>
+        policy.RequireClaim("Permission", Permissions.ManagePermissions));
+});
+
 //builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -58,6 +124,7 @@ builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 builder.Services.AddScoped<IPermissionRepository, PermissionRepository>();
 builder.Services.AddScoped<IUserRolesRepository, UserRolesRepository>();
 builder.Services.AddScoped<IRolePermissionsRepository, RolePermissionRepository>();
+builder.Services.AddScoped<IGetAllRolePermissions, GetAllRolePermissionsRepository>();
 
 builder.Services.AddAutoMapper(typeof(MappingProfile));
 
@@ -102,10 +169,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseCors("AllowAngular");
+
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.UseCors("AllowAngular");
+
 
 app.MapControllers();
 

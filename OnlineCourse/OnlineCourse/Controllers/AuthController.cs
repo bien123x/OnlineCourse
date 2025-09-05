@@ -79,10 +79,10 @@ namespace OnlineCourse.Controllers
 
                 var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
-                return Ok(new { token = tokenString });
+                return Ok(new { token = tokenString, permissions = permissions });
             }
 
-            return Unauthorized("Sai tên đăng nhập hoặc mật khẩu.");
+            return Unauthorized(new { message = "Sai tên đăng nhập hoặc mật khẩu." });
         }
     }
 }

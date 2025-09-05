@@ -5,6 +5,7 @@ using OnlineCourse.DTOs;
 using OnlineCourse.Interface;
 using OnlineCourse.Models;
 using OnlineCourse.Repository;
+using OnlineCourseConstants;
 
 namespace OnlineCourse.Controllers
 {
@@ -14,21 +15,25 @@ namespace OnlineCourse.Controllers
     {
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly ILogger<UserController> _logger;
 
-        public UserController(IUserRepository userRepository, IMapper mapper)
+        public UserController(IUserRepository userRepository, IMapper mapper, ILogger<UserController> logger)
         {
             _userRepository = userRepository;
             _mapper = mapper;
+            _logger = logger;
         }
         // Yêu cầu xác thực để truy cập endpoint này
         [HttpGet]
-        [Authorize(Roles = "Teacher")]
+        [Authorize(Policy = Permissions.ViewUsers)]
         public async Task<ActionResult<ICollection<UserResponseDto>>> GetUsers()
         {
+
             var users = await _userRepository.GetAllUsers();
+            _logger.LogInformation(users.ToString());
             return Ok(users);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet("{id}")]
         public async Task<ActionResult<UserResponseDto?>> GetUser(int id)
         {
@@ -40,7 +45,6 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
         public async Task<ActionResult<UserResponseDto?>> AddUser(UserRequestDto userdto)
         {
             var newUser = await _userRepository.AddUser(userdto);

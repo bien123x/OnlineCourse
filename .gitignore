@@ -3,12 +3,22 @@ bin/
 obj/
 Debug/
 Release/
-/online-course-app/
+/my-online-course-app/
+/my-app-lms/
+/a/
+# Ignore node files
+node_modules/
+
+# Ignore package files (không khuyến nghị)
+app-lms/package-lock.json
+app-lms/package.json
 
 # VS user-specific files
 .vs/
 *.user
 *.suo
+
+OnlineCourse/appsettings.json
 
 # Rider / JetBrains
 .idea/

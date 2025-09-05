@@ -220,13 +220,139 @@ namespace OnlineCourse.Migrations
                         {
                             PermissionId = 1,
                             Description = "Allows viewing user list",
-                            PermissionName = "ViewUsers"
+                            PermissionName = "UsersView"
                         },
                         new
                         {
                             PermissionId = 2,
+                            Description = "Allows creating new users",
+                            PermissionName = "UsersCreate"
+                        },
+                        new
+                        {
+                            PermissionId = 3,
                             Description = "Allows editing user information",
-                            PermissionName = "EditUsers"
+                            PermissionName = "UsersEdit"
+                        },
+                        new
+                        {
+                            PermissionId = 4,
+                            Description = "Allows deleting users",
+                            PermissionName = "UsersDelete"
+                        },
+                        new
+                        {
+                            PermissionId = 5,
+                            Description = "Allows viewing role list",
+                            PermissionName = "RolesView"
+                        },
+                        new
+                        {
+                            PermissionId = 6,
+                            Description = "Allows creating roles",
+                            PermissionName = "RolesCreate"
+                        },
+                        new
+                        {
+                            PermissionId = 7,
+                            Description = "Allows editing roles",
+                            PermissionName = "RolesEdit"
+                        },
+                        new
+                        {
+                            PermissionId = 8,
+                            Description = "Allows deleting roles",
+                            PermissionName = "RolesDelete"
+                        },
+                        new
+                        {
+                            PermissionId = 9,
+                            Description = "Allows viewing courses",
+                            PermissionName = "CoursesView"
+                        },
+                        new
+                        {
+                            PermissionId = 10,
+                            Description = "Allows creating courses",
+                            PermissionName = "CoursesCreate"
+                        },
+                        new
+                        {
+                            PermissionId = 11,
+                            Description = "Allows editing courses",
+                            PermissionName = "CoursesEdit"
+                        },
+                        new
+                        {
+                            PermissionId = 12,
+                            Description = "Allows deleting courses",
+                            PermissionName = "CoursesDelete"
+                        },
+                        new
+                        {
+                            PermissionId = 13,
+                            Description = "Allows viewing lessons",
+                            PermissionName = "LessonsView"
+                        },
+                        new
+                        {
+                            PermissionId = 14,
+                            Description = "Allows creating lessons",
+                            PermissionName = "LessonsCreate"
+                        },
+                        new
+                        {
+                            PermissionId = 15,
+                            Description = "Allows editing lessons",
+                            PermissionName = "LessonsEdit"
+                        },
+                        new
+                        {
+                            PermissionId = 16,
+                            Description = "Allows deleting lessons",
+                            PermissionName = "LessonsDelete"
+                        },
+                        new
+                        {
+                            PermissionId = 17,
+                            Description = "Allows viewing enrollments",
+                            PermissionName = "EnrollmentsView"
+                        },
+                        new
+                        {
+                            PermissionId = 18,
+                            Description = "Allows managing enrollments",
+                            PermissionName = "EnrollmentsManage"
+                        },
+                        new
+                        {
+                            PermissionId = 19,
+                            Description = "Allows viewing payments",
+                            PermissionName = "PaymentsView"
+                        },
+                        new
+                        {
+                            PermissionId = 20,
+                            Description = "Allows managing payments",
+                            PermissionName = "PaymentsManage"
+                        },
+                        new
+                        {
+                            PermissionId = 21,
+                            Description = "Allows viewing logs",
+                            PermissionName = "LogsView"
+                        },
+                        new
+                        {
+                            PermissionId = 22,
+                            Description = "Allows viewing system permissions",
+                            PermissionName = "SystemView"
+                        },
+                        new
+                        {
+                            PermissionId = 23,
+                            Description = "Allows managing system permissions",
+                            PermissionName = "SystemManage"
                         });
                 });
 
@@ -306,8 +432,206 @@ namespace OnlineCourse.Migrations
                         new
                         {
                             RolePermissionId = 3,
-                            PermissionId = 1,
+                            PermissionId = 3,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 4,
+                            PermissionId = 4,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 5,
+                            PermissionId = 5,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 6,
+                            PermissionId = 6,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 7,
+                            PermissionId = 7,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 8,
+                            PermissionId = 8,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 9,
+                            PermissionId = 9,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 10,
+                            PermissionId = 10,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 11,
+                            PermissionId = 11,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 12,
+                            PermissionId = 12,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 13,
+                            PermissionId = 13,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 14,
+                            PermissionId = 14,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 15,
+                            PermissionId = 15,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 16,
+                            PermissionId = 16,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 17,
+                            PermissionId = 17,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 18,
+                            PermissionId = 18,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 19,
+                            PermissionId = 19,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 20,
+                            PermissionId = 20,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 21,
+                            PermissionId = 21,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 22,
+                            PermissionId = 22,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 23,
+                            PermissionId = 23,
+                            RoleId = 1
+                        },
+                        new
+                        {
+                            RolePermissionId = 100,
+                            PermissionId = 9,
                             RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 101,
+                            PermissionId = 10,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 102,
+                            PermissionId = 11,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 103,
+                            PermissionId = 12,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 104,
+                            PermissionId = 13,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 105,
+                            PermissionId = 14,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 106,
+                            PermissionId = 15,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 107,
+                            PermissionId = 16,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 108,
+                            PermissionId = 17,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 109,
+                            PermissionId = 18,
+                            RoleId = 2
+                        },
+                        new
+                        {
+                            RolePermissionId = 200,
+                            PermissionId = 9,
+                            RoleId = 3
+                        },
+                        new
+                        {
+                            RolePermissionId = 201,
+                            PermissionId = 13,
+                            RoleId = 3
+                        },
+                        new
+                        {
+                            RolePermissionId = 202,
+                            PermissionId = 17,
+                            RoleId = 3
                         });
                 });
 
@@ -360,7 +684,7 @@ namespace OnlineCourse.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2025, 8, 25, 7, 48, 3, 97, DateTimeKind.Utc).AddTicks(1757),
+                            CreatedAt = new DateTime(2025, 8, 29, 3, 11, 23, 821, DateTimeKind.Utc).AddTicks(480),
                             DateOfBirth = new DateTime(2004, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "admin@gmail.com",
                             FullName = "Đào Quang Biên",
@@ -371,7 +695,7 @@ namespace OnlineCourse.Migrations
                         new
                         {
                             UserId = 2,
-                            CreatedAt = new DateTime(2025, 8, 25, 7, 48, 3, 97, DateTimeKind.Utc).AddTicks(1760),
+                            CreatedAt = new DateTime(2025, 8, 29, 3, 11, 23, 821, DateTimeKind.Utc).AddTicks(484),
                             DateOfBirth = new DateTime(2008, 6, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Email = "user@gmail.com",
                             FullName = "Đào Quang Triển",
@@ -410,14 +734,14 @@ namespace OnlineCourse.Migrations
                         new
                         {
                             UserRoleId = 1,
-                            AssignedAt = new DateTime(2025, 8, 25, 7, 48, 3, 97, DateTimeKind.Utc).AddTicks(1835),
+                            AssignedAt = new DateTime(2025, 8, 29, 3, 11, 23, 821, DateTimeKind.Utc).AddTicks(663),
                             RoleId = 1,
                             UserId = 1
                         },
                         new
                         {
                             UserRoleId = 2,
-                            AssignedAt = new DateTime(2025, 8, 25, 7, 48, 3, 97, DateTimeKind.Utc).AddTicks(1836),
+                            AssignedAt = new DateTime(2025, 8, 29, 3, 11, 23, 821, DateTimeKind.Utc).AddTicks(664),
                             RoleId = 2,
                             UserId = 2
                         });

@@ -20,6 +20,7 @@ namespace OnlineCourse.Repository
         public async Task<UserResponseDto> AddUser(UserRequestDto userdto)
         {
             var user = _mapper.Map<User>(userdto);
+            
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
             return _mapper.Map<UserResponseDto>(user);

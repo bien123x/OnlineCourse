@@ -12,6 +12,5 @@
         public bool IsActive { get; set; }
 
         // Navigation
-        public RoleDto? Role { get; set; }
     }
 }
