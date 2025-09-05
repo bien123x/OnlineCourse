@@ -33,7 +33,9 @@ namespace OnlineCourse.Controllers
             _logger.LogInformation(users.ToString());
             return Ok(users);
         }
-        [Authorize(Roles = "Admin")]
+
+
+        [Authorize(Policy = Permissions.ViewUsers)]
         [HttpGet("{id}")]
         public async Task<ActionResult<UserResponseDto?>> GetUser(int id)
         {
@@ -45,6 +47,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = Permissions.CreateUsers)]
         public async Task<ActionResult<UserResponseDto?>> AddUser(UserRequestDto userdto)
         {
             var newUser = await _userRepository.AddUser(userdto);
@@ -52,6 +55,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = Permissions.EditUsers)]
         public async Task<ActionResult<UserResponseDto?>> UpdateUser(int id, [FromBody] UserRequestDto userdto)
         {
             if (!ModelState.IsValid)
@@ -63,6 +67,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = Permissions.DeleteUsers)]
         public async Task<IActionResult> DeleteUserById(int id)
         {
             var deleted = await _userRepository.DeleteUser(id);

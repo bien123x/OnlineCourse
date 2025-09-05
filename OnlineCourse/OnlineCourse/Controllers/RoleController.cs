@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OnlineCourse.DTOs;
 using OnlineCourse.Interface;
 using OnlineCourse.Models;
+using OnlineCourseConstants;
 
 namespace OnlineCourse.Controllers
 {
@@ -15,6 +17,8 @@ namespace OnlineCourse.Controllers
             _roleRepository = roleRepository;
         }
         [HttpGet]
+        [Authorize(Policy = Permissions.ViewRoles)]
+
         public async Task<ActionResult<ICollection<Role>>> GetAllRoles()
         {
             var roles = await _roleRepository.GetAllRoles();
@@ -22,6 +26,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize(Policy = Permissions.ViewRoles)]
         public async Task<ActionResult<Role?>> GetRole(int id)
         {
             var role = await _roleRepository.GetRole(id);
@@ -31,6 +36,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = Permissions.CreateRoles)]
         public async Task<ActionResult<Role?>> AddRole([FromBody]string roleName)
         {
             var newRole = await _roleRepository.AddRole(roleName);
@@ -38,6 +44,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = Permissions.CreateRoles)]
         public async Task<ActionResult<Role?>> UpdateRole(int id, [FromBody] string roleName)
         {
             if (!ModelState.IsValid)
@@ -49,6 +56,7 @@ namespace OnlineCourse.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = Permissions.DeleteRoles)]
         public async Task<IActionResult> DeleteRoleById(int id)
         {
             var deleted = await _roleRepository.DeleteRole(id);

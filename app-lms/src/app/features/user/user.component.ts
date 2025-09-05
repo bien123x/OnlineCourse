@@ -76,6 +76,7 @@ export class UserComponent implements OnInit {
   }
   newUser() {
     this.headerDialog.set('Add User');
+    this.userForm.reset();
     this.visible.set(true);
   }
 

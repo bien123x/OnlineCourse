@@ -46,7 +46,13 @@
             severity="warn"
             (onClick)="deleteRole(role)"
           ></p-button>
-          <p-button icon="pi pi-bars" [rounded]="true" [text]="true" severity="warn"></p-button>
+          <p-button
+            icon="pi pi-bars"
+            [rounded]="true"
+            [text]="true"
+            severity="warn"
+            (onClick)="editRolePermission(role)"
+          ></p-button>
         </td>
       </tr>
     </ng-template>
@@ -73,6 +79,40 @@
           <span pButtonLabel>{{ headerDialog() }}</span>
         </button>
       </div>
+    </form>
+  </p-dialog>
+
+  <p-dialog header="Role Permissions" [modal]="true" [(visible)]="visiblePermission">
+    <form [formGroup]="formPermission" (ngSubmit)="submitPermissionForm()">
+      @for (group of permissionGroups; track $index) {
+      <div class="mb-3">
+        <p-fieldset [legend]="group.groupName" toggleable="true">
+          <div class="flex">
+            <p-checkbox
+              binary="true"
+              inputId="selectAll-{{ group.groupName }}"
+              (onChange)="selectAll(group.groupName, $event.checked)"
+            >
+            </p-checkbox>
+            <label for="selectAll-{{ group.groupName }}" class="ml-2">Chọn tất cả</label>
+          </div>
+          <div class="grid">
+            @for (permission of group.permissions; track $index) {
+
+            <div class="col-6 md:col-3">
+              <p-checkbox
+                [inputId]="permission.key"
+                [formControlName]="permission.key"
+                binary="true"
+              ></p-checkbox>
+              <label [for]="permission.key" class="ml-2">{{ permission.lable }}</label>
+            </div>
+            }
+          </div>
+        </p-fieldset>
+      </div>
+      }
+      <p-button type="submit" label="Lưu phân quyền"></p-button>
     </form>
   </p-dialog>
 </div>

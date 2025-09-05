@@ -1,5 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using OnlineCourse.Data;
+using OnlineCourse.DTOs;
 using OnlineCourse.Interface;
+using OnlineCourse.Models;
 
 namespace OnlineCourse.Controllers
 {
@@ -9,10 +13,12 @@ namespace OnlineCourse.Controllers
     {
         private readonly IRolePermissionsRepository _rolePermissionsRepository;
         private readonly IGetAllRolePermissions _getAllRolePermissions;
-        public RolePermissionsController(IRolePermissionsRepository rolePermissionsRepository, IGetAllRolePermissions getAllRolePermissions)
+        private readonly AppDbContext _context;
+        public RolePermissionsController(IRolePermissionsRepository rolePermissionsRepository, IGetAllRolePermissions getAllRolePermissions, AppDbContext context)
         {
             _rolePermissionsRepository = rolePermissionsRepository;
             _getAllRolePermissions = getAllRolePermissions;
+            _context = context;
         }
 
         [HttpGet("getAllRolePermissions")]
@@ -22,6 +28,8 @@ namespace OnlineCourse.Controllers
             return Ok(rolePermissions);
         }
 
+
+
         [HttpGet]
         public async Task<ActionResult> GetPermissionsForRole(int roleId)
         {
@@ -29,6 +37,36 @@ namespace OnlineCourse.Controllers
             if (permissions == null)
                 return NotFound();
             return Ok(permissions);
+        }
+
+        [HttpPut("{roleId}/permissions")]
+        public async Task<IActionResult> UpdateRolePermissions(int roleId, [FromBody] UpdateRolePermissionsDto dto)
+        {
+            var role = await _context.Roles.Include(r => r.RolePermissions)
+                                           .FirstOrDefaultAsync(r => r.RoleId == roleId);
+
+            if (role == null) return NotFound();
+
+            // Xóa tất cả RolePermission cũ
+            _context.RolePermissions.RemoveRange(role.RolePermissions);
+
+            // Thêm mới
+            foreach (var permissionName in dto.Permissions)
+            {
+                var permission = await _context.Permissions.FirstOrDefaultAsync(p => p.PermissionName == permissionName);
+                if (permission != null)
+                {
+                    role.RolePermissions.Add(new RolePermission
+                    {
+                        RoleId = roleId,
+                        PermissionId = permission.PermissionId
+                    });
+                }
+            }
+
+            await _context.SaveChangesAsync();
+
+            return NoContent();
         }
 
         [HttpPost]
